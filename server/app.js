@@ -22,7 +22,7 @@ app.post('/score', (req,res)=>{
     let answerScore =Number(data.score)+Number(score);
 
     fs.writeFileSync('server/score/score.json',JSON.stringify({date:new Date().getDate(), score:answerScore}))
-    console.log(data.score);
+
     res.send(answerScore)
 })
 

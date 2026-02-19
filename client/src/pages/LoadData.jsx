@@ -1,34 +1,35 @@
 import React from 'react'
 import { useEffect } from 'react';
 import { useState } from 'react'
+import { NavLink, Route } from 'react-router';
 
 
-function LoadData() {
+function LoadData(props) {
 
-    const [data, setData] = useState([]);
+    // const [data, setData] = useState([]);
     const [error, setError] = useState(false);
     const [load, setLoading] = useState('');
     const [filter, setFilter] = useState(false)
     const [text, setText] = useState('')
     const [gNumber, setGnumber] = useState()
     const [lNumber, setLnumber] = useState()
-    useEffect(() => {
-        fetch('http://localhost:8000/data')
-        .then((response) => {
-            if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-            return response.json();
-        })
-            .then((data) => {
-            setData(data);
-            setLoading(false);
-            })
-            .catch((error) => {
-            setError(error);
-            setLoading(false);
-        });
-    }, []);
+    // useEffect(() => {
+    //     fetch('http://localhost:8000/data')
+    //     .then((response) => {
+    //         if (!response.ok) {
+    //         throw new Error('Network response was not ok');
+    //     }
+    //         return response.json();
+    //     })
+    //         .then((data) => {
+    //         setData(data);
+    //         setLoading(false);
+    //         })
+    //         .catch((error) => {
+    //         setError(error);
+    //         setLoading(false);
+    //     });
+    // }, []);
 
     
   return (
@@ -62,7 +63,7 @@ function LoadData() {
             </thead>
       {!filter&&
             <tbody>
-              {data.map((c) => (
+              {props.list.map((c) => (
                 <tr key={c.evevtid}>
                 <td>{c.eventid}</td>
                 <td>{c.iyear}</td>
@@ -98,6 +99,7 @@ function LoadData() {
               ))}
             </tbody>}
           </table>
+          <NavLink to='/qustien'>Quize</NavLink>
     </div>
   )
 }
